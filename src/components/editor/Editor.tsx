@@ -24,6 +24,7 @@ export function Editor({saveHandler}: IEditorProps) {
       const { default: List } = await import('@editorjs/list');
       const { default: Quote } = await import('@editorjs/quote');
       const { default: SimpleImage } = await import('@editorjs/simple-image');
+      const { default: Embed } = await import('@editorjs/embed');
       if (cancelled) return;
 
       editor = new EditorJS({
@@ -40,6 +41,22 @@ export function Editor({saveHandler}: IEditorProps) {
           list: List,
           quote: Quote,
           image: SimpleImage,
+          embed: {
+            class: Embed,
+            inlineToolbar: true,
+            config: {
+              services: {
+                youtube: true,
+                instagram: true,
+                facebook: true,
+                twitter: true,
+                twitch: true,
+                imgur: true,
+                reddit: true,
+                figma: true
+              }
+            }
+          }
         }
       });
     }
