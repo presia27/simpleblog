@@ -1,0 +1,55 @@
+'use client'
+
+import { useEffect, useRef } from "react";
+import type EditorJS from "@editorjs/editorjs";
+
+// ==] Resources and references [==]
+// https://dev.to/sumankalia/how-to-integrate-editorjs-in-reactjs-2l6l
+// https://www.xjavascript.com/blog/editor-js-typescript/
+// ...and Claude helped with some of the debugging.
+
+export function Editor() {
+  const editorInstance = useRef<EditorJS | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    let editor: EditorJS | null = null;
+    const init = async () => {
+      const { default: EditorJS } = await import('@editorjs/editorjs');
+      const { default: Header } = await import('@editorjs/header')
+      const { default: List } = await import('@editorjs/list');
+      const { default: Quote } = await import('@editorjs/quote');
+      const { default: SimpleImage } = await import('@editorjs/simple-image');
+      const { default: RawTool } = await import('@editorjs/raw');
+      if (cancelled) return;
+
+      editor = new EditorJS({
+        holder: 'editorjsmain',
+        onReady: () => {
+          editorInstance.current = editor
+        },
+        tools: {
+          header: Header,
+          list: List,
+          quote: Quote,
+          image: SimpleImage,
+          raw: RawTool,
+        }
+      });
+    }
+
+    init().catch(console.error);
+
+
+    return () => {
+      cancelled = true;
+      editorInstance.current = null;
+      const current = editor;
+      current?.isReady.then(() => current.destroy()).catch(console.error);
+    }
+  }, [])
+  
+  return (
+    <><div id='editorjsmain' className="ejclass"></div></>
+  )
+}
