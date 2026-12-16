@@ -8,7 +8,11 @@ import type EditorJS from "@editorjs/editorjs";
 // https://www.xjavascript.com/blog/editor-js-typescript/
 // ...and Claude helped with some of the debugging.
 
-export function Editor() {
+interface IEditorProps {
+  saveHandler: (updates: EditorJS.OutputData) => void;
+}
+
+export function Editor({saveHandler}: IEditorProps) {
   const editorInstance = useRef<EditorJS | null>(null);
 
   useEffect(() => {
@@ -27,6 +31,10 @@ export function Editor() {
         holder: 'editorjsmain',
         onReady: () => {
           editorInstance.current = editor
+        },
+        onChange: async () => {
+          const content = await editor?.saver.save();
+          if (content) saveHandler(content)
         },
         tools: {
           header: Header,
