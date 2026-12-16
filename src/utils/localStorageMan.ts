@@ -31,12 +31,20 @@ function resortPosts(data: BlogPostWithMeta[]): BlogPostWithMeta[] {
   return data.toSorted((a, b) => b.postDate - a.postDate)
 }
 
-export function AddPost(data: BlogPostWithMeta) {
+export function SavePost(data: BlogPostWithMeta) {
   let currentData = GetLocalData();
   if (currentData == null) {
     currentData = []
+    currentData.push(data)
+  } else {
+    // look for existing post
+    const existingIndex = currentData.findIndex((p) => p.id == data.id);
+    if (existingIndex > -1) {
+      currentData.splice(existingIndex, 1, data);
+    } else {
+      currentData.splice(1, 0, data)
+    }
   }
-  currentData.splice(1, 0, data)
 
   const newData = resortPosts(currentData);
   localStorage.setItem(LOCAL_STORAGE_ID, JSON.stringify(newData));
