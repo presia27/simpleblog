@@ -17,7 +17,9 @@ export default function BlogList() {
     <section className="mt-6">
       {blogData ? blogData.map(post => (
         <div key={post.id} className="mb-12 md:mb-6 min-h-16">
-          <h3 className="bigHeader2">{post.title}</h3>
+          <a href={`/articleview/${post.id}`} className="hover:underline">
+            <h3 className="bigHeader2">{post.title}</h3>
+          </a>
           <div className="text-[#3b3b3b] text-[14px]">{dayjs(post.postDate).format('MMMM D, YYYY')} by {post.author}</div>
           <div>{post.description}</div>
         </div>

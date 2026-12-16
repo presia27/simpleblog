@@ -1,38 +1,50 @@
-.ejclass h1 {
-  font-size: 38px;
+.ejclass h1, .ejclass h2, .ejclass h3, .ejclass h4, .ejclass h5, .ejclass h6 {
   font-weight: bold;
   margin-bottom: 8px;
+}
+
+.ejview h1, .ejview h2, .ejview h3, .ejview h4, .ejview h5, .ejview h6 {
+  margin-top: 16px;
+}
+
+.ejclass h1 {
+  font-size: 38px;
 }
 
 .ejclass h2 {
   font-size: 32px;
-  font-weight: bold;
-  margin-bottom: 8px;
 }
 
 .ejclass h3 {
   font-size: 24px;
-  font-weight: bold;
-  margin-bottom: 8px;
 }
 
 .ejclass h4 {
   font-size: 18px;
-  font-weight: bold;
-  margin-bottom: 8px;
   color: #3b3b3b;
 }
 
 .ejclass h5 {
   font-size: 16px;
-  font-weight: bold;
-  margin-bottom: 8px;
   color: #3b3b3b;
 }
 
 .ejclass h6 {
   font-size: 13px;
-  font-weight: bold;
-  margin-bottom: 8px;
   color: #3b3b3b;
+}
+
+.ejview p {
+  margin-bottom: 16px;
+}
+
+.ejview ul {
+  list-style-type: initial;
+  margin-left: 20px;
+  padding: 2px;
+}
+
+.ejview li {
+  padding-bottom: 4px;
+  display: list-item;
 }
