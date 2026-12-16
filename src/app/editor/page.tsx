@@ -13,6 +13,7 @@ export default function EditorPage() {
 
   const [postAuthor, setPostAuthor] = useState<string>("");
   const [postTitle, setPostTitle] = useState<string>("");
+  const [postDescription, setPostDescription] = useState<string>("");
   const [postId, setPostId] = useState<number>(new Date().valueOf());
 
   const handleEditorUpdate = (updates: EditorJS.OutputData) => {
@@ -49,6 +50,15 @@ export default function EditorPage() {
             onChange={(e) => setPostTitle(e.target.value)}
             className="border border-gray-600" />
         </div>
+        <div>
+          <label htmlFor="description">Description: </label>
+          <input 
+            type="text" 
+            id="txtDescription" 
+            name="description" 
+            onChange={(e) => setPostDescription(e.target.value)}
+            className="border border-gray-600" />
+        </div>
       </div>
 
       <div className="border-neutral-200 rounded-md border-2 bg-neutral-50">
@@ -66,6 +76,7 @@ export default function EditorPage() {
           postData={editorData}
           author={postAuthor}
           title={postTitle}
+          description={postDescription}
           postId={postId}
           postTime={toggleTime}
         ></DownloadBox>

@@ -6,16 +6,18 @@ interface IDownloadProps {
   postData: EditorJS.OutputData | null;
   author: string;
   title: string;
+  description: string;
   postId: number;
   postTime: number;
 }
 
-export function DownloadBox({postData, author, title, postId, postTime}: IDownloadProps) {
+export function DownloadBox({postData, author, title, description, postId, postTime}: IDownloadProps) {
   const postInfo: PostMetadata = {
     id: postId,
     postDate: postTime,
     author: author,
-    title: title
+    title: title,
+    description: description
   }
 
   const postInfoFull: BlogPostWithMeta = {
@@ -23,6 +25,7 @@ export function DownloadBox({postData, author, title, postId, postTime}: IDownlo
     postDate: postInfo.postDate,
     author: postInfo.author,
     title: postInfo.title,
+    description: postInfo.description,
     data: postData
   }
   

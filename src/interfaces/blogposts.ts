@@ -9,6 +9,7 @@ export interface PostMetadata {
   postDate: number;
   author: string;
   title: string;
+  description: string;
 }
 
 /**
