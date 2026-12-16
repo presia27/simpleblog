@@ -48,3 +48,11 @@
   padding-bottom: 4px;
   display: list-item;
 }
+
+.ejview a {
+  color: var(--link-color);
+}
+
+.ejview a:hover {
+  text-decoration: underline;
+}
