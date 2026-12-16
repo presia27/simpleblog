@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --accent-main: #e6eff8; /* Accent 1 */
+  --accent-darker: #b7bfc8; /* Accent 2 */
+  --accent-lighter: #f3f7fc; /* Accent 1 Light */
+  --link-color: #104e64;
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent-main: var(--accent-main);
+  --color-accent-darker: var(--accent-darker);
+  --color-accent-lighter: var(--accent-lighter);
+  --font-sans: var(--font-open-sans);
+}
+
+/* @media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+} */
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-open-sans), Arial, Helvetica, sans-serif;
+}
+
+.bigHeader {
+  font-size: 48px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.bigHeader2 {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 640px) {
+  .bigHeader {
+    font-size: 40px;
+  }
+
+  .bigHeader2 {
+    font-size: 24px
+  }
+}
+
+.smallHeader {
+  font-weight: bold;
+  font-size: 18px;
+  margin-bottom: 4px;
+  color: #3b3b3b;
+}
+
+.contentMargins {
+  margin-left: 5%;
+  margin-right: 5%;
+}
+
+.accentShadow {
+  box-shadow: 0 4px 4px 0 rgba(183, 191, 200, 0.25);
+}
+
+.link {
+  color: var(--link-color);
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.bulletList {
+  list-style-type: initial;
+  margin-left: 20px;
+  padding: 2px;
+}
+
+.bulletList li {
+  padding-bottom: 4px;
+}
