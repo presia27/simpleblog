@@ -8,14 +8,20 @@ import { useRef, useState } from "react";
 export default function EditorPage() {
   const [editorData, setEditorData] = useState<EditorJS.OutputData | null>(null);
 
-  const [toggleExport, setToggleExport] = useState<boolean>(false);
+  const [toggleExport, setToggleExport] = useState<boolean>(false); // toggle export box
+  const [toggleTime, setToggleTime] = useState<number>(0); // timestamp when toggled
 
   const [postAuthor, setPostAuthor] = useState<string>("");
   const [postTitle, setPostTitle] = useState<string>("");
-  const [postTimestamp, setPostTimestamp] = useState<number>(new Date().valueOf());
+  const [postId, setPostId] = useState<number>(new Date().valueOf());
 
   const handleEditorUpdate = (updates: EditorJS.OutputData) => {
     setEditorData(updates);
+  }
+
+  const handleExportButton = () => {
+    setToggleExport(!toggleExport)
+    setToggleTime(new Date().valueOf())
   }
 
   return(
@@ -52,7 +58,7 @@ export default function EditorPage() {
         <button
           type="button"
           className="p-2 border-green-700 border-2 rounded-md cursor-pointer"
-          onClick={() => {setToggleExport(!toggleExport)}}>Export Post</button>
+          onClick={handleExportButton}>Export Post</button>
       </div>
 
       {
@@ -60,7 +66,8 @@ export default function EditorPage() {
           postData={editorData}
           author={postAuthor}
           title={postTitle}
-          timestamp={postTimestamp}
+          postId={postId}
+          postTime={toggleTime}
         ></DownloadBox>
       }
     </main>

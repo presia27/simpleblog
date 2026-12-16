@@ -24,7 +24,6 @@ export function Editor({saveHandler}: IEditorProps) {
       const { default: List } = await import('@editorjs/list');
       const { default: Quote } = await import('@editorjs/quote');
       const { default: SimpleImage } = await import('@editorjs/simple-image');
-      const { default: RawTool } = await import('@editorjs/raw');
       if (cancelled) return;
 
       editor = new EditorJS({
@@ -41,7 +40,6 @@ export function Editor({saveHandler}: IEditorProps) {
           list: List,
           quote: Quote,
           image: SimpleImage,
-          raw: RawTool,
         }
       });
     }
