@@ -33,6 +33,7 @@ export default function EditorClientSide() {
   const [toggleExport, setToggleExport] = useState<boolean>(false); // toggle export box
   const [isNew, setIsNew] = useState<boolean>(true); // Whether or not the post is new
   const [clearSessionDataFlag, setClearSessionDataFlag] = useState<boolean>(false); // tells save function to clear session storage data on save
+  const [statusMessage, setStatusMessage] = useState<string | null>();
 
   // form data
   const [postAuthor, setPostAuthor] = useState<string>("");
@@ -66,14 +67,18 @@ export default function EditorClientSide() {
       setIsNew(false);
       SavePost(postPackager(postAuthor, postTitle, postDescription, postId, time, editorData));
       console.log(`Created/updated post ${postId}`)
+      setStatusMessage('Post Saved');
+      setTimeout(() => setStatusMessage(null), 3000);
 
       if (clearSessionDataFlag) sessionStorage.removeItem('ejSessionImportData');
     }
   }
 
   const handleDeleteButton = () => {
-    removePost(postId);
-    router.push('/');
+    if (window.confirm("Are you sure you want to delete this post?")) {
+      removePost(postId);
+      router.push('/');
+    }
   }
 
   // Load article if an article id or session data is present
@@ -167,6 +172,8 @@ export default function EditorClientSide() {
             onClick={handleDeleteButton}>Delete Post</button>
         }
       </div>
+
+      {statusMessage && <div className="mt-4 mb-4">{statusMessage}</div>}
 
       {
         toggleExport && <DownloadBox
