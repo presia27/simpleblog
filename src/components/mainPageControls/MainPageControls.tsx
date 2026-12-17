@@ -6,16 +6,28 @@ import { useState } from "react";
 
 export default function MainPageControls() {
   const [showImporter, setShowImporter] = useState<boolean>(false);
+  const [showDownloadLink, setShowDownloadLink] = useState<boolean>(false);
   return (
     <section>
       <Link href="/editor" className="p-2 border-blue-900 border-2 rounded-md">New Post</Link>
       <div className="mt-4">
-        <button type="button" onClick={() => setShowImporter(!showImporter)} className="p-2 border-blue-900 border-2 rounded-md cursor-pointer">Import Article</button>
+        <button type="button" onClick={() => setShowImporter(!showImporter)} className="p-2 border-blue-900 border-2 rounded-md cursor-pointer">Import Data</button>
+        <button type="button" onClick={() => setShowDownloadLink(!showDownloadLink)}  className="p-2 border-blue-900 border-2 rounded-md cursor-pointer">Export blog data</button>
       </div>
 
       { showImporter &&
         <div className="mt-2 mb-2">
           <Importer></Importer>
+        </div>
+      }
+      {
+        showDownloadLink &&
+        <div className="mt-4 mb-2 border border-gray-300 p-4">
+          <a
+            download={`blogdata_${new Date().valueOf()}.json`}
+            href={`data:application/octet-stream;charset=utf-8;base64,${window.btoa(localStorage.getItem('ejBlogData') ?? '')}`}
+            className="p-2 bg-green-700 text-white font-bold border-green-600 border-2 rounded-md cursor-pointer"
+            id="downloadLink">Download data</a>
         </div>
       }
     </section>

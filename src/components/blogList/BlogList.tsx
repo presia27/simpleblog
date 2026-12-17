@@ -15,7 +15,7 @@ export default function BlogList() {
 
   return (
     <section className="mt-6">
-      {blogData ? blogData.map(post => (
+      {(blogData && blogData.length > 0) ? blogData.map(post => (
         <div key={post.id} className="mb-12 md:mb-6 min-h-16">
           <a href={`/articleview/${post.id}`} className="hover:underline">
             <h3 className="bigHeader2">{post.title}</h3>
