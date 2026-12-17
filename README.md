@@ -1,36 +1,14 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Simple Blog, powered by Editor.js
+This is a simple blog/notetaking site that allows you to create, edit, delete, and modify posts using the Editor.js WYSIWYG editor. This editor stored information in a block format using JSON, making it easily portable to other applications. This app uses the web local storage API in your browser for storing data.
 
-## Getting Started
+# Stack
+ - Next.js with TypeScript
+ - Editor.js and editorjs-html for editing and rendering respectively
 
-First, run the development server:
+# Purpose
+This is a side project to aid the development of my portfolio page. The use of an editor library makes it easier to write medium- to  long-form content for my project. The added features (import, delete, modify) make it easier to manage multiple articles, though it can be extended for use as an actual blog site or notetaking application.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+# License
+This code is licensed under the Apache License, version 2.0.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Copyright (c) 2026 Preston Sia (presia27).
