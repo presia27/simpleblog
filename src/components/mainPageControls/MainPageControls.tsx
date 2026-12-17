@@ -7,12 +7,21 @@ import { useState } from "react";
 export default function MainPageControls() {
   const [showImporter, setShowImporter] = useState<boolean>(false);
   const [showDownloadLink, setShowDownloadLink] = useState<boolean>(false);
+
+  const handleRemoveAllPosts = () => {
+    if (window.confirm("Are you sure you want to remove ALL posts? Unless you have a backup, this action is irreversible. Proceed?")) {
+      localStorage.removeItem('ejBlogData');
+      window.location.reload();
+    }
+  }
+
   return (
     <section>
       <Link href="/editor" className="p-2 border-blue-900 border-2 rounded-md">New Post</Link>
       <div className="mt-4">
         <button type="button" onClick={() => setShowImporter(!showImporter)} className="p-2 border-blue-900 border-2 rounded-md cursor-pointer">Import Data</button>
         <button type="button" onClick={() => setShowDownloadLink(!showDownloadLink)}  className="p-2 border-blue-900 border-2 rounded-md cursor-pointer">Export blog data</button>
+        <button type="button" onClick={handleRemoveAllPosts}  className="p-2 border-red-600 border-2 rounded-md cursor-pointer">Remove all posts</button>
       </div>
 
       { showImporter &&

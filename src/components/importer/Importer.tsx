@@ -24,6 +24,9 @@ export default function Importer() {
           localStorage.removeItem('ejBlogData');
           localStorage.setItem('ejBlogData', JSON.stringify(data));
           setMessage(`Loaded ${file.name}`);
+          setTimeout(() => {
+            window.location.reload();
+          }, 500)
         } else {
           setMessage('File not loaded: Cancelled by user');
         }
