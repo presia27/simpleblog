@@ -56,3 +56,7 @@
 .ejview a:hover {
   text-decoration: underline;
 }
+
+.ejview img {
+  margin-bottom: 16px;
+}

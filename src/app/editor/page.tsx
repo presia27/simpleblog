@@ -5,9 +5,10 @@ import { notFound, useSearchParams } from "next/navigation";
 import { DownloadBox } from "@/components/downloader/Downloader";
 import { Editor } from "@/components/editor/Editor";
 import { BlogPostWithMeta } from "@/interfaces/blogposts";
-import { GetPost, SavePost } from "@/utils/localStorageMan";
+import { GetPost, removePost, SavePost } from "@/utils/localStorageMan";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 
 // for preparing the post for local storage
 function postPackager(author: string, title: string, description: string, postId: number, postTime: number, data: EditorJS.OutputData): BlogPostWithMeta {
@@ -24,6 +25,7 @@ function postPackager(author: string, title: string, description: string, postId
 
 export default function EditorPage() {
   const searchParams = useSearchParams();
+  const router = useRouter();
   const [editorData, setEditorData] = useState<EditorJS.OutputData | null>(null);
   // if preloading a saved source, use separate hook so the editor doesn't update and reset with each change
   const [preloadData, setPreloadData] = useState<EditorJS.OutputData | null>(null);
@@ -31,6 +33,7 @@ export default function EditorPage() {
   // Page Controls
   const [toggleExport, setToggleExport] = useState<boolean>(false); // toggle export box
   const [isNew, setIsNew] = useState<boolean>(true); // Whether or not the post is new
+  const [clearSessionDataFlag, setClearSessionDataFlag] = useState<boolean>(false); // tells save function to clear session storage data on save
 
   // form data
   const [postAuthor, setPostAuthor] = useState<string>("");
@@ -64,28 +67,49 @@ export default function EditorPage() {
       setIsNew(false);
       SavePost(postPackager(postAuthor, postTitle, postDescription, postId, time, editorData));
       console.log(`Created/updated post ${postId}`)
+
+      if (clearSessionDataFlag) sessionStorage.removeItem('ejSessionImportData');
     }
   }
 
-  // Load article if an article id is present
+  const handleDeleteButton = () => {
+    removePost(postId);
+    router.push('/');
+  }
+
+  // Load article if an article id or session data is present
+  const loadFields = (data: BlogPostWithMeta) => {
+    setIsNew(false);
+    setPostAuthor(data.author);
+    setPostTitle(data.title);
+    setPostDescription(data.description);
+    setPostId(data.id);
+    setPostTime(data.postDate);
+    setEditorData(data.data);
+    setPreloadData(data.data);
+  }
+
   useEffect(() => {
     const articleid = searchParams.get('articleid');
     const artidnum = Number(articleid);
+    const sessionImport = searchParams.get('sessionimport');
     if (articleid && !isNaN(artidnum)) {
       try {
         const data = GetPost(Number(artidnum));
-        setIsNew(false);
-        setPostAuthor(data.author);
-        setPostTitle(data.title);
-        setPostDescription(data.description);
-        setPostId(data.id);
-        setPostTime(data.postDate);
-        setEditorData(data.data);
-        setPreloadData(data.data);
+        loadFields(data);
       } catch {
         notFound();
       }
+    } else if (sessionImport == 'true') { // I guess we'll load either one or the other, with articleid taking precedence
+      const data = sessionStorage.getItem("ejSessionImportData");
+      if (data) {
+        loadFields(JSON.parse(data));
+        setClearSessionDataFlag(true);
+      } else {
+        notFound();
+      }
     }
+
   }, [])
 
   return(
@@ -139,6 +163,14 @@ export default function EditorPage() {
           className={`p-2 border-2 rounded-md ${editorData ? 'border-green-700 cursor-pointer' : 'border-grey-100 text-gray-600'}`}
           disabled={editorData == null}
           onClick={handleCreateButton}>{isNew ? 'Create Post' : 'Save Post'}</button>
+      
+        {!isNew && 
+          <button
+            type="button"
+            className="p-2 border-red-700 border-2 rounded-md cursor-pointer"
+            disabled={isNew}
+            onClick={handleDeleteButton}>Delete Post</button>
+        }
       </div>
 
       {
