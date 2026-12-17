@@ -9,10 +9,11 @@ import type EditorJS from "@editorjs/editorjs";
 // ...and Claude helped with some of the debugging.
 
 interface IEditorProps {
+  savedDataSource: EditorJS.OutputData | null;
   saveHandler: (updates: EditorJS.OutputData) => void;
 }
 
-export function Editor({saveHandler}: IEditorProps) {
+export function Editor({savedDataSource, saveHandler}: IEditorProps) {
   const editorInstance = useRef<EditorJS | null>(null);
 
   useEffect(() => {
@@ -26,6 +27,12 @@ export function Editor({saveHandler}: IEditorProps) {
       const { default: SimpleImage } = await import('@editorjs/simple-image');
       const { default: Embed } = await import('@editorjs/embed');
       if (cancelled) return;
+
+      // saved data
+      let savedData;
+      if (savedDataSource) {
+        savedData = savedDataSource
+      }
 
       editor = new EditorJS({
         holder: 'editorjsmain',
@@ -57,7 +64,9 @@ export function Editor({saveHandler}: IEditorProps) {
               }
             }
           }
-        }
+        },
+
+        data: savedData
       });
     }
 
@@ -70,7 +79,7 @@ export function Editor({saveHandler}: IEditorProps) {
       const current = editor;
       current?.isReady.then(() => current.destroy()).catch(console.error);
     }
-  }, [])
+  }, [savedDataSource])
   
   return (
     <><div id='editorjsmain' className="ejclass"></div></>

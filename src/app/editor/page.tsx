@@ -1,11 +1,13 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 'use client'
 
+import { notFound, useSearchParams } from "next/navigation";
 import { DownloadBox } from "@/components/downloader/Downloader";
 import { Editor } from "@/components/editor/Editor";
 import { BlogPostWithMeta } from "@/interfaces/blogposts";
-import { SavePost } from "@/utils/localStorageMan";
+import { GetPost, SavePost } from "@/utils/localStorageMan";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 // for preparing the post for local storage
 function postPackager(author: string, title: string, description: string, postId: number, postTime: number, data: EditorJS.OutputData): BlogPostWithMeta {
@@ -21,7 +23,10 @@ function postPackager(author: string, title: string, description: string, postId
 }
 
 export default function EditorPage() {
+  const searchParams = useSearchParams();
   const [editorData, setEditorData] = useState<EditorJS.OutputData | null>(null);
+  // if preloading a saved source, use separate hook so the editor doesn't update and reset with each change
+  const [preloadData, setPreloadData] = useState<EditorJS.OutputData | null>(null);
 
   // Page Controls
   const [toggleExport, setToggleExport] = useState<boolean>(false); // toggle export box
@@ -57,21 +62,43 @@ export default function EditorPage() {
     }
   }
 
+  // Load article if an article id is present
+  useEffect(() => {
+    const articleid = searchParams.get('articleid');
+    const artidnum = Number(articleid);
+    if (articleid && !isNaN(artidnum)) {
+      try {
+        const data = GetPost(Number(artidnum));
+        setIsNew(false);
+        setPostAuthor(data.author);
+        setPostTitle(data.title);
+        setPostDescription(data.description);
+        setPostId(data.id);
+        setPostTime(data.postDate);
+        setEditorData(data.data);
+        setPreloadData(data.data);
+      } catch {
+        notFound();
+      }
+    }
+  }, [])
+
   return(
     <main id="content" tabIndex={-1} className="contentMargins mt-8">
       <div className="mb-6 mt-2">
         <Link href="/" className="p-2 border-blue-900 border-2 rounded-md cursor-pointer">Cancel and Return Home</Link>
       </div>
 
-      <div className="mb-2 mt-2 flex gap-4">
+      <div className="mb-2 mt-2 flex flex-col gap-1">
         <div>
           <label htmlFor="author">Author: </label>
           <input 
             type="text" 
             id="txtAuthor" 
             name="author" 
+            value={postAuthor}
             onChange={(e) => setPostAuthor(e.target.value)}
-            className="border border-gray-600" />
+            className="border border-gray-400 rounded-sm w-full" />
         </div>
         <div>
           <label htmlFor="title">Title: </label>
@@ -79,22 +106,23 @@ export default function EditorPage() {
             type="text" 
             id="txtTitle" 
             name="title" 
+            value={postTitle}
             onChange={(e) => setPostTitle(e.target.value)}
-            className="border border-gray-600" />
+            className="border border-gray-400 rounded-sm w-full" />
         </div>
-        <div>
+        <div className="w-full">
           <label htmlFor="description">Description: </label>
-          <input 
-            type="text" 
+          <textarea 
             id="txtDescription" 
             name="description" 
+            value={postDescription}
             onChange={(e) => setPostDescription(e.target.value)}
-            className="border border-gray-600" />
+            className="border border-gray-400 rounded-sm w-full" />
         </div>
       </div>
 
-      <div className="border-neutral-200 rounded-md border-2 bg-neutral-50">
-        <Editor saveHandler={handleEditorUpdate}></Editor>
+      <div className="border-gray-400 rounded-md border bg-neutral-50">
+        <Editor savedDataSource={preloadData} saveHandler={handleEditorUpdate}></Editor>
       </div>
       <div className="mt-2 mb-2">
         <button
