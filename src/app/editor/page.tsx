@@ -54,8 +54,13 @@ export default function EditorPage() {
 
   const handleCreateButton = () => {
     if (editorData) {
-      const time = new Date().valueOf();
-      if (isNew) setPostTime(time);
+      let time;
+      if (isNew) {
+        time = new Date().valueOf();
+        setPostTime(time);
+      }  else {
+        time = postTime; // if the post is not new, use the existing timestamp
+      }
       setIsNew(false);
       SavePost(postPackager(postAuthor, postTitle, postDescription, postId, time, editorData));
       console.log(`Created/updated post ${postId}`)
